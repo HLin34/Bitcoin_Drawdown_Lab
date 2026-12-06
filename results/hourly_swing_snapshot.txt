@@ -1,0 +1,6 @@
+Recorded original script 03 run
+UTC sample: 2026-10-16 00:00 to 2026-12-04 23:00 | 1,200 hours
+Swing strategy $5,543.33 | return -44.57% | max drawdown -46.08%
+Buy and hold   $5,515.34 | return -44.85% | max drawdown -46.44%
+Excess return: +0.28 percentage points
+Completed sell-buy cycles: 1

@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+.DS_Store
+/btc.csv
+/btc_api.csv
+/btc_daily_ohlc.csv
+/fred_btc_macro_input.csv
+/btc_macro_weekly_changes.csv
+/btc_deep_drawdown_entries.csv
+/btc_macro_correlations.csv
+/btc_macro_rolling_52w.csv

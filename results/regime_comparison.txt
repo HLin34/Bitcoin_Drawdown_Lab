@@ -1,0 +1,30 @@
+
+2021-22 Bear: 2021-11-09 to 2022-11-09 UTC
+Strategy                  Final USD    Return    Max DD   Buys  Sells
+100% BTC hold           $  2,345.11   -76.55%   -76.55%      0      0
+Original swing          $  2,345.11   -76.55%   -76.55%      0      0
+70% BTC / 30% cash      $  4,641.58   -53.58%   -53.58%      0      0
+Add on drops only       $  2,513.90   -74.86%   -74.86%      6      0
+Add drops / sell rally  $  3,067.88   -69.32%   -69.32%     23     17
+Original swing vs hold: +0.00 pp
+Adding rebound sales: +5.54 pp vs add-only
+
+2022-25 Bull: 2022-11-10 to 2025-10-06 UTC
+Strategy                  Final USD    Return    Max DD   Buys  Sells
+100% BTC hold           $ 78,347.96   683.48%   -28.14%      0      0
+Original swing          $ 58,406.43   484.06%   -26.15%      2      3
+70% BTC / 30% cash      $ 57,843.57   478.44%   -26.44%      0      0
+Add on drops only       $ 57,843.57   478.44%   -26.44%      0      0
+Add drops / sell rally  $ 57,843.57   478.44%   -26.44%      0      0
+Original swing vs hold: -199.42 pp
+Adding rebound sales: +0.00 pp vs add-only
+
+2025-26 Bear: 2025-10-07 to 2026-12-04 UTC
+Strategy                  Final USD    Return    Max DD   Buys  Sells
+100% BTC hold           $  3,626.80   -63.73%   -63.73%      0      0
+Original swing          $  3,626.80   -63.73%   -63.73%      0      0
+70% BTC / 30% cash      $  5,538.76   -44.61%   -44.61%      0      0
+Add on drops only       $  3,966.68   -60.33%   -60.33%      6      0
+Add drops / sell rally  $  4,695.41   -53.05%   -53.05%     24     18
+Original swing vs hold: +0.00 pp
+Adding rebound sales: +7.29 pp vs add-only

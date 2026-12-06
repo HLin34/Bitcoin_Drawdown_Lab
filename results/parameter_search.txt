@@ -1,0 +1,29 @@
+
+BULL
+Train: 2022-11-10 to 2024-06-30
+Test:  2024-07-01 to 2025-10-06
+  Sell on rise: 2%
+  Buy back on drop: 8%
+  Buy back on further rise: 2%
+Training return: 308.62%
+Out-of-sample              Return    Max DD  vs BTC pp Trades
+100% BTC hold              98.55%   -28.14%      +0.00      0
+100% cash                   0.00%     0.00%     -98.55      0
+70/30 fixed cash           68.99%   -22.45%     -29.57      0
+70/30 monthly rebalance    65.27%   -20.35%     -33.29     15
+Original parameters        73.04%   -21.85%     -25.51      7
+Train-best parameters      91.62%   -28.14%      -6.94     37
+
+BEAR
+Train: 2021-11-09 to 2022-11-09
+Test:  2025-10-07 to 2026-12-04
+  Add on drop: 12%
+  Sell on rebound: 2%
+Training return: -54.55%
+Out-of-sample              Return    Max DD  vs BTC pp Trades
+100% BTC hold             -63.73%   -63.73%      +0.00      0
+100% cash                   0.00%     0.00%     +63.73      0
+70/30 fixed cash          -44.61%   -44.61%     +19.12      0
+70/30 monthly rebalance   -48.92%   -48.92%     +14.81     14
+Original parameters       -53.05%   -53.05%     +10.69     42
+Train-best parameters     -47.72%   -47.72%     +16.01     15
