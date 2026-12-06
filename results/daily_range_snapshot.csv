@@ -1,0 +1,4 @@
+asset,days,median_intraday_range,share_at_least_2pct,share_at_least_3pct,abs_close_move_at_least_2pct
+BTC-USD,2530,0.0344,0.788,0.580,0.365
+SPY,1741,0.0101,0.144,0.048,0.073
+QQQ,1741,0.0143,0.264,0.093,0.154
