@@ -101,6 +101,34 @@ Each run appends to `max_btc_price_snapshots.csv`. The summary groups observatio
 
 [MAX public API](https://github.com/maicoin/max-exchange-api-go) · [MAX fee schedule](https://support.maicoin.com/zh-TW/support/solutions/articles/32000026028) · [Coinbase ticker](https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-ticker) · [Kraken public market data](https://support.kraken.com/articles/360000919986-public-endpoint-examples-you-can-try-them-directly-in-a-web-browser-) · [Frankfurter FX](https://frankfurter.dev/)
 
+### Historical daily route comparison
+
+Script 11 estimates how each MAX purchase route priced over a rolling window of completed UTC days. It uses MAX daily closes for the five local markets, Kraken daily BTC/USD, USDT/USD and USDC/USD closes, and the Central Bank of Taiwan's (CBC) daily interbank USD/TWD reference. The last published FX observation can carry forward for up to seven calendar days. Crypto closes must be available for every leg on a date for that date to enter the sample.
+
+The comparison starts with TWD and applies a modeled 0.16% fee per MAX leg. Direct BTC/TWD uses one trade, TWD → USDT → BTC uses two, and TWD → USDC → USDT → BTC uses three.
+
+The recorded run matched **90 of 90 days between 2026-09-08 and 2026-12-06 UTC**. Direct BTC/TWD was cheapest on **87 days (96.7%)**, the USDT route on three, and the USDC route on zero.
+
+| Fee-inclusive MAX cost versus benchmark | Median difference | Days below | Days above |
+|---|---:|---:|---:|
+| BTC via USDT vs direct BTC/TWD | +0.155% | 3/90 | 87/90 |
+| BTC via USDC and USDT vs direct BTC/TWD | +0.325% | 0/90 | 90/90 |
+| Direct BTC/TWD vs Kraken BTC/USD × CBC USD/TWD | +0.605% | 1/90 | 89/90 |
+| USDT/TWD vs CBC USD/TWD at USD parity | +0.491% | 3/90 | 87/90 |
+| USDC/TWD vs CBC USD/TWD at USD parity | +0.590% | 2/90 | 88/90 |
+| USDT/TWD vs CBC USD/TWD × Kraken USDT/USD | +0.610% | 1/90 | 89/90 |
+| USDC/TWD vs CBC USD/TWD × Kraken USDC/USD | +0.610% | 1/90 | 89/90 |
+
+The international and FX benchmarks exclude execution fees and bank spreads. Daily closes align by date and may come from different observation times. The historical model excludes bid/ask spreads, depth, slippage and transfer fees. Script 10 uses current order-book depth when estimating costs for a specific budget.
+
+```powershell
+python .\11_max_btc_historical_routes.py --days 90 --taker-pct 0.16
+```
+
+The command downloads public data and writes `max_btc_historical_routes.csv` next to the script. Rerunning it moves the window to the most recent completed UTC day.
+
+[MAX public API](https://github.com/maicoin/max-exchange-api-go) · [Kraken public OHLC](https://docs.kraken.com/api/docs/rest-api/get-ohlc-data/) · [CBC USD/TWD data](https://data.gov.tw/dataset/7232)
+
 ## Run the scripts
 
 Use Python 3.12. The project was run with NumPy 2.5.5, pandas 3.1.2, yfinance 1.8.0 and requests 2.34.2.
@@ -125,6 +153,7 @@ Run from the repository root. Download Coin Metrics daily PriceUSD as CSV and sa
 | [08_deep_drawdown_entries.py](08_deep_drawdown_entries.py) | Compare immediate, scheduled and conditional entries | Uses script 01 and writes an event-level CSV |
 | [09_btc_macro_correlations.py](09_btc_macro_correlations.py) | Calculate weekly and rolling correlations | Reads daily BTC OHLC and downloads ETF and FRED observations |
 | [10_max_btc_price_routes.py](10_max_btc_price_routes.py) | Compare fee-adjusted MAX purchase routes from TWD | Reads public order books and appends a local snapshot CSV |
+| [11_max_btc_historical_routes.py](11_max_btc_historical_routes.py) | Compare historical MAX purchase costs and FX premiums | Downloads daily market and FX data and writes a local CSV |
 
 Use `python .\01_btc_drawdowns.py` and `python .\02_daily_range.py` to establish the inputs, then run the analyses you want. Script 09 uses Windows `curl.exe` for FRED downloads and caches the data as `fred_btc_macro_input.csv`. It can also read a manually downloaded CSV named the same way. [FRED download help](https://fred.stlouisfed.org/help/data/downloading/using-the-download-data-link/)
 
