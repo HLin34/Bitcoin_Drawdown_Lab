@@ -12,3 +12,4 @@ __pycache__/
 /btc_deep_drawdown_entries.csv
 /btc_macro_correlations.csv
 /btc_macro_rolling_52w.csv
+/max_btc_price_snapshots.csv

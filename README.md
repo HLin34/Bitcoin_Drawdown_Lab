@@ -1,6 +1,6 @@
 # Bitcoin Drawdown Lab
 
-A quantitative research project on Bitcoin drawdowns, swing trading, entry timing, and macro exposure. It asks whether active rules improve a portfolio using only information available at the time. The study uses USD-denominated data through December 2026.
+A quantitative research project on Bitcoin drawdowns, swing trading, entry timing, macro exposure, and TWD purchase routes on MAX. It asks whether active rules improve a portfolio using only information available at the time. The historical return studies use USD-denominated data through December 2026.
 
 ## Findings
 
@@ -77,9 +77,33 @@ Over the 90 weakest SPY weeks, average simple returns were −2.63% for BTC, −
 
 [Correlation summary](results/btc_macro_correlations.csv) · [52-week rolling correlations](results/btc_macro_rolling_52w.csv)
 
+## MAX BTC purchase routes in TWD
+
+Script 10 compares BTC received from the same initial TWD budget. It reads public MAX order books and walks the displayed asks or bids for each leg. The default taker fee is 0.16% per leg, deducted from the asset received in the model. Market availability and minimum sizes are checked against the public market list.
+
+| Route | Net BTC per NT$10,000 | Effective TWD per BTC | Difference vs direct |
+|---|---:|---:|---:|
+| TWD → BTC | 0.00621305 | 1,609,515.93 | +0.000% |
+| TWD → USDT → BTC | 0.00620357 | 1,611,974.05 | +0.153% |
+| TWD → USDC → USDT → BTC | 0.00618747 | 1,616,170.28 | +0.413% |
+
+This snapshot was collected at **2026-12-07 09:00:53 UTC**. The direct route delivered the most BTC after fees. The USDT route was marginally cheaper before fees. The public MAX market list had no BTC/USDC pair at the time, so the displayed USDC route includes a third leg.
+
+The USD benchmark uses the available Coinbase and Kraken BTC/USD midpoints and converts them to TWD at a dated Frankfurter reference rate or a manually entered USD/TWD rate. The pre-fee international reference was NT$1,601,104.48 per BTC in the snapshot. MAX's fee-inclusive stablecoin purchase costs exceeded the USD/TWD reference by 0.452% for USDT and 0.582% for USDC at USD parity. Using each stablecoin's actual USD midpoint, the differences were 0.512% and 0.597%. A converted midpoint is a benchmark; execution costs depend on the exchange, bank, conversion and transfer method.
+
+```powershell
+python .\10_max_btc_price_routes.py --budget-twd 10000
+python .\10_max_btc_price_routes.py --budget-twd 10000 --usd-twd 33.10
+python .\10_max_btc_price_routes.py --budget-twd 10000 --summary
+```
+
+Each run appends to `max_btc_price_snapshots.csv`. The summary groups observations by budget and fee. Use repeated observations to evaluate typical pricing. Historical candle closes can compare indicative routes and fees; historical execution comparisons require timestamped bid/ask or book data. The snapshot model excludes transfer fees and exchange-specific rounding, and assumes the quoted legs remain available between fills.
+
+[MAX public API](https://github.com/maicoin/max-exchange-api-go) · [MAX fee schedule](https://support.maicoin.com/zh-TW/support/solutions/articles/32000026028) · [Coinbase ticker](https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-ticker) · [Kraken public market data](https://support.kraken.com/articles/360000919986-public-endpoint-examples-you-can-try-them-directly-in-a-web-browser-) · [Frankfurter FX](https://frankfurter.dev/)
+
 ## Run the scripts
 
-Use Python 3.12. The project was run with NumPy 2.5.5, pandas 3.1.2 and yfinance 1.8.0.
+Use Python 3.12. The project was run with NumPy 2.5.5, pandas 3.1.2, yfinance 1.8.0 and requests 2.34.2.
 
 ```powershell
 conda create -n bitcoin-backtest python=3.12
@@ -100,6 +124,7 @@ Run from the repository root. Download Coin Metrics daily PriceUSD as CSV and sa
 | [07_bear_market_lows.py](07_bear_market_lows.py) | Fit and challenge a historical trough curve | Uses script 01 and produces the SVG chart |
 | [08_deep_drawdown_entries.py](08_deep_drawdown_entries.py) | Compare immediate, scheduled and conditional entries | Uses script 01 and writes an event-level CSV |
 | [09_btc_macro_correlations.py](09_btc_macro_correlations.py) | Calculate weekly and rolling correlations | Reads daily BTC OHLC and downloads ETF and FRED observations |
+| [10_max_btc_price_routes.py](10_max_btc_price_routes.py) | Compare fee-adjusted MAX purchase routes from TWD | Reads public order books and appends a local snapshot CSV |
 
 Use `python .\01_btc_drawdowns.py` and `python .\02_daily_range.py` to establish the inputs, then run the analyses you want. Script 09 uses Windows `curl.exe` for FRED downloads and caches the data as `fred_btc_macro_input.csv`. It can also read a manually downloaded CSV named the same way. [FRED download help](https://fred.stlouisfed.org/help/data/downloading/using-the-download-data-link/)
 
